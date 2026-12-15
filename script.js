@@ -36,3 +36,39 @@ function rundeSpielen(event) {
   const tipp = Number(tippFeld.value);
   let treffer = 0;
 
+  // Dreimal würfeln und Treffer zählen
+  for (let i = 0; i < 3; i++) {
+    const augenzahl = Math.floor(Math.random() * 6) + 1;
+    wuerfelAnzeigen[i].textContent = augenzahl;
+
+    if (augenzahl === tipp) {
+      treffer = treffer + 1;
+    }
+  }
+
+  // Auszahlung berechnen und Guthaben ändern
+  let auszahlung = 0;
+  if (treffer > 0) {
+    auszahlung = einsatz * (1 + treffer);
+  }
+
+  const gewinn = auszahlung - einsatz;
+  guthaben = guthaben - einsatz + auszahlung;
+  ergebnis.textContent = treffer + " Treffer. Auszahlung: " + geldFormatieren(auszahlung)
+    + ". Gewinn / Verlust: " + geldFormatieren(gewinn) + ".";
+  guthabenAktualisieren();
+
+  if (guthaben === 0) {
+    ergebnis.textContent += " Guthaben aufgebraucht. Bitte starte neu.";
+  }
+}
+
+// Neu laden setzt das gesamte Spiel zurück
+function neuesSpielStarten() {
+  window.location.reload();
+}
+
+// Schaltflächen verbinden
+spielFormular.addEventListener("submit", rundeSpielen);
+neustartButton.addEventListener("click", neuesSpielStarten);
+guthabenAktualisieren();
