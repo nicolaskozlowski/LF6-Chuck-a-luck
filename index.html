@@ -26,6 +26,22 @@
       </select>
       <button type="submit" id="wuerfeln-button">Würfeln</button>
     </form>
+    
+    <!-- Würfel und Ergebnis -->
+    <h2>Ergebnis</h2>
+    <p>
+      <span class="wuerfel">–</span>
+      <span class="wuerfel">–</span>
+      <span class="wuerfel">–</span>
+    </p>
+    <p id="ergebnis" role="status">Noch nicht gewürfelt.</p>
+    <button type="button" id="neustart-button">Neu starten</button>
 
+    <!-- Regeln -->
+    <h2>Spielregeln</h2>
+    <p>Jeder Würfel mit deiner Zahl zählt als Treffer. Ohne Treffer verlierst du den Einsatz.</p>
+    <p>Ab einem Treffer: Auszahlung = Einsatz × (1 + Treffer). Die Auszahlung enthält den Einsatz.</p>
+    <noscript>Bitte aktiviere JavaScript, um dieses Spiel zu nutzen.</noscript>
+  </main>
 </body>
 </html>
